@@ -5,10 +5,15 @@ EDR collects activity from endpoints and detects suspicious behavior. A SOC anal
 To assess whether a process is suspicious, review the following:
 
     • Process name: Check whether the process name matches a legitimate system process.
+
     • File path: Check where the process was launched from. Be cautious if it runs from a user-writable location such as Temp, AppData, or Downloads.
+
     • Parent process: Identify which process launched it.
+
     • Command line: Analyze the command and arguments used to start it.
+
     • Digital signature: Check whether the file has a valid digital signature.
+
     • Behavior: Look for activity such as encoded PowerShell commands, unusual external communications, file creation, or registry modifications.
 
 Example: If Microsoft Word launches PowerShell immediately after a user opens a document, and PowerShell uses an encoded command to communicate with an external server, the behavior may be suspicious.
@@ -19,6 +24,7 @@ A single indicator is not enough to conclude that a process is malicious. Assess
 Distinguish between legitimate and malicious activity by analyzing the process’s execution context and behavior patterns.
 
 Legitimate activity may include:
+
     • A process launched by a trusted application
     • Execution from a standard installation directory
     • A valid digital signature
@@ -26,6 +32,7 @@ Legitimate activity may include:
     • Expected network communications
 
 Potentially malicious activity may include:
+
     • An unusual parent–child process relationship
     • Obfuscated or encoded commands
     • Communications with suspicious external IP addresses
@@ -39,11 +46,14 @@ Example: Running PowerShell is not inherently suspicious. However, if an Office 
 Use indicators of compromise (IOCs) to investigate suspicious IP addresses and file hashes.
 
 IP address investigation:
+
     • Check the IP address’s detection history on VirusTotal.
     • Review reported malicious activity and reputation on AbuseIPDB.
     • Check the IP’s reputation using Cisco Talos Intelligence.
     • Review firewall and EDR logs for communications with the IP address.
+
 File hash investigation:
+
     • Calculate the file’s SHA-256 hash.
     • Search for the hash on VirusTotal.
     • Review detections from multiple antivirus engines.
@@ -52,6 +62,7 @@ File hash investigation:
 Example: Calculate the SHA-256 hash of a suspicious executable and search for it on VirusTotal. If multiple security engines detect the same file as malicious and related analysis also shows malicious behavior, the file is more likely to be malicious.
 
 Important considerations:
+
     • An IP address or hash with no detections is not necessarily safe.
     • Do not rely on VirusTotal results alone to determine whether something is malicious.
     • Consider current threat intelligence alongside observed behavior.
@@ -60,6 +71,7 @@ Important considerations:
 Analyze telemetry and process execution records to reconstruct the full attack chain.
 
 Example attack timeline:
+
     1. Initial access: A user opens an attachment from a malicious email.
     2. Execution: The malicious document launches a PowerShell process.
     3. Defense evasion: The attacker obfuscates commands in an attempt to evade security detection.
@@ -68,6 +80,7 @@ Example attack timeline:
     6. Impact: The attacker attempts to deploy ransomware or exfiltrate data.
 
 Analysts use the following data to establish the sequence of events:
+
     • Process creation events
     • Process termination events
     • Parent–child process relationships

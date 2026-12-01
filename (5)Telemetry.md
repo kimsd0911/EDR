@@ -5,6 +5,7 @@ Telemetry is event data collected to help observe and analyze activity on a syst
 ![(5)Telemetry)](Telemetry.png)
 
 Commonly Collected Data
+
     • Which user or account launched a process
     • Which process was launched
     • Whether the parent process is expected
@@ -21,5 +22,7 @@ Practical Analysis Workflow
     5. Validate and document: Assess whether the activity is legitimate, and record the evidence supporting the assessment and any actions taken.
 
 When Investigating Suspicious Activity
+
     • Look for processes launched from unfamiliar paths or by unexpected parent processes.
+    
     • Gather related events into a timeline and verify whether the activity was part of an authorized change.

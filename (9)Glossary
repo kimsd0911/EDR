@@ -1,0 +1,7 @@
+Registry: A place where information such as the names and details of metrics, services, devices, and checks is registered and stored.
+
+Aggregate: To combine multiple data points or events and summarize them. For example, adding up the number of requests per server or calculating the average or maximum CPU usage over one minute.
+
+Payload: The content or code that a program or an attack is intended to deliver or execute.
+
+Telemetry: Data automatically collected from systems, devices, or applications about their status, activity, and performance.
